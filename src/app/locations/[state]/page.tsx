@@ -13,9 +13,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ImportantNotice } from "@/components/important-notice";
 import { LeadForm } from "@/components/lead-form";
 import { getLocation, locations } from "@/data/locations";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export function generateStaticParams() {
   return locations.map((l) => ({ state: l.slug }));
@@ -320,7 +321,7 @@ export default async function StateLocationPage({
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild variant="gold" size="lg" className="font-bold">
-              <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
+              <a href={telUrl()}>
                 <Phone size={17} /> Call {siteConfig.phone}
               </a>
             </Button>
@@ -340,6 +341,8 @@ export default async function StateLocationPage({
           </div>
         </div>
       </section>
+
+      <ImportantNotice compact />
 
       {/* Schemas */}
       <script

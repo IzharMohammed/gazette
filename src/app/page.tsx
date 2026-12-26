@@ -13,10 +13,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/hero-slider";
 import { LeadForm } from "@/components/lead-form";
+import { ImportantNotice } from "@/components/important-notice";
 import { ServiceCardsSection } from "@/components/service-cards-section";
 import { TrustStatsSection } from "@/components/trust-stats-section";
 import { getSettings, listCmsEntries } from "@/lib/db";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 const processSteps = [
   {
@@ -91,6 +92,9 @@ export default async function Home() {
       {/* Requirement 6: Trust and Statistics Section (Horizontal) */}
       <TrustStatsSection />
 
+      {/* Requirement 7: Important Notice Section */}
+      <ImportantNotice />
+
       {/* Fast Callback / Quick Form Section */}
       <section className="paper-grid bg-[var(--cream)] py-16 md:py-24 border-b border-[var(--line)]">
         <div className="container-shell grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -123,7 +127,7 @@ export default async function Home() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="lg" className="font-bold shadow-md">
-                <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
+                <a href={telUrl()}>
                   <Phone size={17} /> Call: {siteConfig.phone}
                 </a>
               </Button>
@@ -317,23 +321,23 @@ export default async function Home() {
 
       {/* Bottom CTA Banner */}
       <section className="py-16 md:py-20">
-        <div className="container-shell rounded-3xl bg-gradient-to-br from-[#0a192f] via-[#102a43] to-[#0d2137] px-7 py-14 text-center text-white sm:px-14 shadow-2xl relative overflow-hidden">
-          <div className="inline-flex size-12 place-items-center rounded-2xl bg-[var(--gold)]/20 text-[var(--gold-light)] mb-4 border border-[var(--gold)]/30">
+        <div className="container-shell rounded-3xl bg-gradient-to-br from-black via-zinc-950 to-zinc-900 border-2 border-[var(--gold)]/40 px-7 py-14 text-center text-white sm:px-14 shadow-2xl relative overflow-hidden">
+          <div className="inline-flex size-12 place-items-center rounded-2xl bg-[var(--gold)] text-black mb-4">
             <Award size={24} />
           </div>
           <h2 className="display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             Ready to Legally Change Your Name?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="mx-auto mt-4 max-w-xl text-zinc-300 text-sm sm:text-base leading-relaxed">
             Speak directly with our legal documentation counselors. We confirm the applicable requirements, spellings, and local newspaper guidelines before any fee is committed.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
             <Button asChild variant="gold" size="lg" className="font-bold shadow-md">
-              <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
+              <a href={telUrl()}>
                 <Phone size={17} /> Call {siteConfig.phone}
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white/20 bg-white/10 text-white hover:bg-white/20 font-bold">
+            <Button asChild variant="outline" size="lg" className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white font-bold">
               <Link href="/apply">Start Your Application Online</Link>
             </Button>
           </div>

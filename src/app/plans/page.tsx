@@ -9,7 +9,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { ImportantNotice } from "@/components/important-notice";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Gazette Publication Plans & Pricing | Transparent Fees in India",
@@ -29,7 +30,7 @@ const plans = [
     id: "basic",
     name: "Basic Plan",
     badge: "Self-Submission Kit",
-    price: "₹1,499",
+    price: "₹3,500",
     turnaround: "24 - 48 Hours for Drafting",
     description: "Ideal for applicants who wish to submit their newspaper ad and gazette application locally.",
     popular: false,
@@ -52,7 +53,7 @@ const plans = [
     id: "standard",
     name: "Standard Plan",
     badge: "Most Popular",
-    price: "₹2,999",
+    price: "₹5,500",
     turnaround: "End-to-End Publication (2-4 Weeks)",
     description: "Our comprehensive package covering affidavit drafting, newspaper publication, and Gazette filing.",
     popular: true,
@@ -75,7 +76,7 @@ const plans = [
     id: "premium",
     name: "Premium Plan",
     badge: "All-Inclusive VIP",
-    price: "₹4,999",
+    price: "₹7,500",
     turnaround: "Priority 24h Drafting & VIP Queue",
     description: "Dual newspaper package recommended for Passport, Government Employees, Minors, and Surname Changes.",
     popular: false,
@@ -135,8 +136,8 @@ export default function PlansPage() {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
-      lowPrice: "1499",
-      highPrice: "4999",
+      lowPrice: "3500",
+      highPrice: "7500",
       offerCount: "3",
     },
   };
@@ -355,7 +356,7 @@ export default function PlansPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button asChild variant="gold" size="lg" className="font-bold">
-              <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
+              <a href={telUrl()}>
                 <Phone size={17} /> Call {siteConfig.phone}
               </a>
             </Button>
@@ -375,6 +376,8 @@ export default function PlansPage() {
           </div>
         </div>
       </section>
+
+      <ImportantNotice compact />
 
       {/* Schema Structured Data */}
       <script

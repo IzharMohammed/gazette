@@ -18,8 +18,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ImportantNotice } from "@/components/important-notice";
 import { LeadForm } from "@/components/lead-form";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Newspaper Publication for Name Change & Legal Notices in India | Ad Booking",
@@ -549,7 +550,7 @@ export default function NewspaperPublicationPage() {
 
             <div className="mt-8 space-y-4">
               <a
-                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                href={telUrl()}
                 className="flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-xs hover:border-[var(--gold)] transition"
               >
                 <div className="grid size-12 place-items-center rounded-xl bg-[var(--navy)] text-[var(--gold-light)]">
@@ -593,6 +594,8 @@ export default function NewspaperPublicationPage() {
           </div>
         </div>
       </section>
+
+      <ImportantNotice compact />
 
       {/* Schema.org Structured Data */}
       <script
