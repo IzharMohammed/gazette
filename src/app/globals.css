@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #0e2439;
-  --navy-2: #163859;
-  --ink: #111827;
+  --navy: #000000;
+  --navy-2: #18181b;
+  --ink: #000000;
   --muted: #4b5563;
-  --gold: #c59b27;
-  --gold-light: #f5d77f;
-  --cream: #faf8f3;
+  --gold: #ffc400;
+  --gold-light: #ffd84d;
+  --gold-dark: #8f6a00;
+  --cream: #fffdf5;
   --paper: #ffffff;
-  --line: #e5e0d3;
+  --line: #e5e5e5;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   min-height: 100vh;
   margin: 0;
@@ -21,6 +22,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
+  overflow-x: clip;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -30,13 +32,13 @@ a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 
 .container-shell { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
-.eyebrow { color: #8b6828; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow { color: #8f6a00; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .display { font-family: "Georgia", "Times New Roman", serif; letter-spacing: -.03em; line-height: 1.1; }
 .paper-grid {
-  background-image: linear-gradient(rgba(14,36,57,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(14,36,57,.035) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-.legal-shadow { box-shadow: 0 20px 60px rgba(14, 36, 57, .08); }
+.legal-shadow { box-shadow: 0 20px 60px rgba(0, 0, 0, .09); }
 
 @media (max-width: 767px) {
   body { padding-bottom: 5.5rem; }

@@ -13,8 +13,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ImportantNotice } from "@/components/important-notice";
 import { LeadForm } from "@/components/lead-form";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Gazette Name Change Online India | Complete Procedure, Documents & Filing",
@@ -449,7 +450,7 @@ export default function NameChangePage() {
               <div>
                 <span className="eyebrow">Self-Submission</span>
                 <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mt-1">Basic Plan</h3>
-                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹1,499</div>
+                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹3,500</div>
                 <p className="mt-2 text-xs text-slate-500">Legal affidavit & proforma drafting kit</p>
 
                 <ul className="mt-6 space-y-2.5 text-xs text-slate-700">
@@ -488,7 +489,7 @@ export default function NameChangePage() {
               <div>
                 <span className="eyebrow">Complete Facilitation</span>
                 <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mt-1">Standard Plan</h3>
-                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹2,999</div>
+                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹5,500</div>
                 <p className="mt-2 text-xs text-slate-500">End-to-end Gazette filing with 1 newspaper ad</p>
 
                 <ul className="mt-6 space-y-2.5 text-xs text-slate-700 font-medium">
@@ -529,7 +530,7 @@ export default function NameChangePage() {
               <div>
                 <span className="eyebrow">Dual Newspaper VIP</span>
                 <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mt-1">Premium Plan</h3>
-                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹4,999</div>
+                <div className="mt-4 text-3xl font-bold text-[var(--navy)]">₹7,500</div>
                 <p className="mt-2 text-xs text-slate-500">For Passport, Govt Employees & 2 Newspapers</p>
 
                 <ul className="mt-6 space-y-2.5 text-xs text-slate-700">
@@ -619,7 +620,7 @@ export default function NameChangePage() {
 
             <div className="mt-8 space-y-4">
               <a
-                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                href={telUrl()}
                 className="flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-xs hover:border-[var(--gold)] transition"
               >
                 <div className="grid size-12 place-items-center rounded-xl bg-[var(--navy)] text-[var(--gold-light)]">
@@ -663,6 +664,8 @@ export default function NameChangePage() {
           </div>
         </div>
       </section>
+
+      <ImportantNotice compact />
 
       {/* Schema.org JSON-LD */}
       <script

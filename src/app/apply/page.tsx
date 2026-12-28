@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LeadForm } from "@/components/lead-form";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Apply Online for Gazette Publication & Legal Services",
@@ -76,10 +76,10 @@ export default async function ApplyPage({
               </p>
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <a
-                  href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[var(--navy)] text-white px-4 py-2.5 text-xs font-bold hover:bg-[var(--navy-2)] transition"
+                  href={telUrl()}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-black text-white px-4 py-2.5 text-xs font-bold hover:bg-zinc-800 transition"
                 >
-                  <Phone size={14} /> Call: {siteConfig.phone}
+                  <Phone size={14} className="text-[var(--gold)]" /> Call: {siteConfig.phone}
                 </a>
                 <a
                   href={whatsappUrl("Hi, I want assistance with Gazette Application.")}
@@ -102,7 +102,7 @@ export default async function ApplyPage({
             <p className="text-xs text-[var(--muted)] mb-6">
               Please enter your contact details. Our team will contact you within 15 minutes.
             </p>
-            <LeadForm defaultService={defaultService} />
+            <LeadForm defaultService={defaultService} defaultPlan={plan || ""} />
           </div>
         </div>
       </div>

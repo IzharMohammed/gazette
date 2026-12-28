@@ -9,6 +9,7 @@ import {
   Scale,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ImportantNotice } from "@/components/important-notice";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/lead-form";
 import { getService, services } from "@/data/services";
@@ -300,6 +301,8 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      <ImportantNotice compact />
 
       {/* Schema Structured Data */}
       <script

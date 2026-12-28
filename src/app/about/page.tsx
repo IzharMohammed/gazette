@@ -1,45 +1,95 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   Award,
   CheckCircle2,
-  Clock,
+  Eye,
+  FileCheck2,
   Globe2,
+  HeartHandshake,
   Lock,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   Scale,
+  ShieldCheck,
   Sparkles,
-  Users,
-  Zap,
+  UserCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { siteConfig, whatsappUrl } from "@/lib/utils";
+import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: `About Us | ${siteConfig.name} - Gazette Publication & Legal Documentation`,
-  description: `Learn about ${siteConfig.name}, our mission, vision, nationwide Gazette publication assistance, and strict data confidentiality protocols across India.`,
+  title: "About Us | Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
+  description:
+    "Gazette360 – Gazette Publication Services, a unit of Vakil360. Professionally guided, advocate-supported name change documentation and Gazette publication assistance across India and for NRIs.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: `About Us | ${siteConfig.name} - Legal Documentation Specialists`,
-    description: `Leading legal documentation and Gazette publication service in India. Transparent guidance, 100% online convenience, and verified Pan-India reach.`,
+    title: "About Us | Gazette360 – Gazette Publication Services",
+    description:
+      "Professionally Guided. Advocate-Supported. Documentation Made Simple. Dedicated Gazette publication unit of Vakil360.",
     url: "/about",
   },
 };
+
+const ourServicesList = [
+  "Gazette Publication for Name Change",
+  "Name Change and Surname Change",
+  "Name Correction and Spelling Correction",
+  "Affidavit Drafting for Name Change",
+  "Newspaper Publication Coordination",
+  "Preparation of Supporting Documents",
+  "Gazette Publication Assistance for NRIs",
+  "Guidance on Name Change Documentation for Personal and Official Records",
+];
+
+const whyChooseReasons = [
+  {
+    title: "Advocate-Guided Assistance",
+    desc: "Our services are supported by legal professionals who understand the importance of proper documentation and applicable procedures.",
+    icon: Scale,
+  },
+  {
+    title: "Professional Documentation",
+    desc: "We assist in preparing and organising the required documents with attention to accuracy and completeness.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Clear and Transparent Process",
+    desc: "We explain the documentation requirements, process steps and applicable service charges before proceeding.",
+    icon: Eye,
+  },
+  {
+    title: "Convenient and Accessible",
+    desc: "We aim to make the process convenient for clients through organised coordination and remote assistance wherever available.",
+    icon: Globe2,
+  },
+  {
+    title: "Personalised Support",
+    desc: "Every name-change matter is different. We provide guidance based on the applicant's individual requirements and circumstances.",
+    icon: UserCheck,
+  },
+  {
+    title: "Confidentiality and Care",
+    desc: "We understand that identity-related documents contain personal information. We handle client information with care and discretion.",
+    icon: Lock,
+  },
+];
 
 export default function AboutPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: `About ${siteConfig.name}`,
-    description: "Legal documentation and Gazette publication assistance across India.",
+    name: "About Gazette360 – Gazette Publication Services",
+    description:
+      "Gazette360 is a dedicated Gazette Publication Services unit of Vakil360, providing advocate-guided assistance with name-change documentation and Gazette publication procedures.",
     publisher: {
-      "@type": "ProfessionalService",
-      name: siteConfig.name,
+      "@type": "LegalService",
+      name: "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
       url: siteConfig.url,
       telephone: siteConfig.phone,
       email: siteConfig.email,
@@ -53,186 +103,129 @@ export default function AboutPage() {
         <div className="container-shell">
           <Breadcrumbs items={[{ label: "About Us" }]} />
 
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/50 bg-[var(--gold)]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#8b6828] mb-4">
-              <Sparkles size={14} className="text-[#8b6828]" />
-              <span>India&apos;s Trusted Legal Documentation Partner</span>
+          <div className="max-w-4xl mt-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-[var(--gold)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-black mb-4">
+              <Sparkles size={14} />
+              <span>A Unit of Vakil360</span>
             </div>
 
-            <h1 className="display text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--navy)] leading-tight">
-              Clear Guidance. Careful Documentation. Respectful Legal Support.
+            <h1 className="display text-3xl sm:text-5xl lg:text-6xl font-bold text-black leading-tight">
+              Gazette360 – Gazette Publication Services
             </h1>
-
-            <p className="mt-5 text-lg leading-relaxed text-[var(--muted)]">
-              {siteConfig.name} is dedicated to simplifying Government Gazette notifications, newspaper publications, and legal name change documentation for citizens across all states and union territories in India.
+            <p className="mt-3 font-serif text-lg sm:text-2xl font-bold text-[#8f6a00]">
+              Professionally Guided. Advocate-Supported. Documentation Made Simple.
             </p>
+
+            <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-zinc-700">
+              <p>
+                At Gazette360, we believe that changing your name or surname is more than just a documentation process — it is an important step in your personal identity.
+              </p>
+              <p>
+                Whether you wish to change your name, adopt a new surname, correct a spelling error or update your personal records, we understand the importance of completing the process with proper documentation and clarity.
+              </p>
+              <p>
+                Gazette360 is a dedicated Gazette Publication Services unit of Vakil360, established to provide professional assistance with name-change documentation and Gazette publication procedures.
+              </p>
+              <p>
+                Our services are guided by legal professionals, including advocates, who understand the importance of accurate documentation and compliance with applicable procedures.
+              </p>
+              <p>
+                We aim to make the name-change process simpler, more organised and accessible for individuals and families across India, including Non-Resident Indians (NRIs).
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Company Introduction */}
+      {/* Who We Are & Our Services */}
       <section className="py-16 md:py-20 bg-white">
-        <div className="container-shell">
-          <div className="grid gap-12 lg:grid-cols-2 items-center">
-            <div className="space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
-              <p className="eyebrow">Who We Are</p>
-              <h2 className="display text-3xl sm:text-4xl font-bold text-[var(--navy)]">
-                Simplifying Government Documentation for Everyday Citizens
-              </h2>
-
-              <p>
-                Navigating Indian bureaucratic procedures for changing or correcting names in official records can be daunting. From preparing affidavits on specific stamp values to placing statutory advertisements in registered daily newspapers and compiling precise dossiers for the Controller of Publications in New Delhi, the legal formalities require absolute accuracy.
-              </p>
-
-              <p>
-                At <strong>{siteConfig.name}</strong>, we bridge the gap between citizens and statutory government publishing. Our team of experienced legal documentation specialists provides a guided, transparent, and 100% online service. We manage the entire lifecycle of your application—from affidavit drafting and newspaper placement to government fee processing and digital e-Gazette delivery.
-              </p>
-
-              <p className="text-sm text-slate-500 pt-2 border-t border-slate-100">
-                We believe in ethical, honest communication. Government gazette publication schedules are controlled by statutory authorities; our role is to ensure your application is 100% compliant and error-free to eliminate delays and rejections.
-              </p>
-            </div>
-
-            {/* Visual Highlight Card */}
-            <div className="rounded-3xl border border-slate-200 bg-[var(--cream)]/60 p-8 sm:p-10 shadow-lg">
-              <div className="grid size-14 place-items-center rounded-2xl bg-[var(--navy)] text-[var(--gold-light)] mb-6 shadow-md">
-                <Scale size={28} />
-              </div>
-
-              <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mb-4">
-                Our Foundational Pillars
-              </h3>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-[#8b6828] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--navy)]">Statutory Compliance</h4>
-                    <p className="text-xs text-slate-600">Every draft conforms strictly to Gazette of India regulations.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-[#8b6828] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--navy)]">End-to-End Online Facility</h4>
-                    <p className="text-xs text-slate-600">No physical visits to government secretariats or court complexes.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-[#8b6828] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--navy)]">Strict Privacy Protocols</h4>
-                    <p className="text-xs text-slate-600">Encrypted document storage with zero third-party disclosure.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-[#8b6828] shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm text-[var(--navy)]">Transparent Pricing</h4>
-                    <p className="text-xs text-slate-600">Fixed, honest fees with complete breakdown of included services.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Vision Section */}
-      <section className="py-16 md:py-20 bg-slate-50 border-y border-slate-200">
-        <div className="container-shell">
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* Mission */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm hover:border-[var(--gold)] transition">
-              <div className="grid size-12 place-items-center rounded-2xl bg-[var(--cream)] text-[#8b6828] mb-5">
-                <Award size={24} />
-              </div>
-              <p className="eyebrow">Our Mission</p>
-              <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mt-2">
-                Empowering Citizens with Seamless Identity Documentation
-              </h3>
-              <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
-                To eliminate the procedural complexities, confusion, and delays traditionally associated with Indian legal documentation. We strive to provide every individual, regardless of their location, with transparent, timely, and respectful assistance to legally update their identity records.
-              </p>
-            </div>
-
-            {/* Vision */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm hover:border-[var(--gold)] transition">
-              <div className="grid size-12 place-items-center rounded-2xl bg-[var(--cream)] text-[#8b6828] mb-5">
-                <Globe2 size={24} />
-              </div>
-              <p className="eyebrow">Our Vision</p>
-              <h3 className="font-serif text-2xl font-bold text-[var(--navy)] mt-2">
-                India&apos;s Foremost Digital Legal Publication Platform
-              </h3>
-              <p className="mt-4 text-slate-600 leading-relaxed text-sm sm:text-base">
-                To stand as the gold standard of digital legal documentation in India—recognized for unmatched accuracy, technological ease, ethical service delivery, and comprehensive support across all central and state jurisdictions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-16 md:py-22 bg-white">
-        <div className="container-shell">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <p className="eyebrow">Our Value Proposition</p>
-            <h2 className="display mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--navy)]">
-              Why Choose {siteConfig.name}?
+        <div className="container-shell grid gap-10 lg:grid-cols-2 items-start">
+          {/* Who We Are */}
+          <div className="space-y-5 text-zinc-700 leading-relaxed text-base sm:text-lg">
+            <p className="eyebrow">About The Unit</p>
+            <h2 className="display text-3xl sm:text-4xl font-bold text-black">
+              Who We Are
             </h2>
-            <p className="mt-4 text-base text-[var(--muted)]">
-              We combine in-depth statutory knowledge with responsive digital client support.
+            <p>
+              Gazette360 is a professional documentation service operating under the umbrella of Vakil360.
             </p>
+            <p>
+              With a focus on legal documentation and procedural assistance, we help individuals navigate the process of name change, surname change, name correction and Gazette publication.
+            </p>
+            <p>
+              We believe that every client deserves clear guidance, transparent communication and professional support when making an important change to their identity.
+            </p>
+            <p>
+              Our approach combines documentation assistance with advocate-guided support to help clients understand the process and proceed with confidence.
+            </p>
+
+            <div className="pt-4 flex flex-wrap gap-3">
+              <Button asChild variant="gold" size="lg" className="font-bold">
+                <Link href="/apply">
+                  Apply Now <ArrowRight size={17} />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="font-bold">
+                <Link href="/plans">View Plans &amp; Pricing</Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* Our Services Box */}
+          <div className="rounded-3xl border-2 border-black bg-[var(--cream)] p-7 sm:p-9 shadow-lg">
+            <div className="flex items-center gap-3.5 pb-5 border-b border-black/10">
+              <div className="grid size-12 place-items-center rounded-xl bg-black text-[var(--gold)] shrink-0">
+                <Scale size={24} />
+              </div>
+              <div>
+                <span className="eyebrow">Scope of Assistance</span>
+                <h2 className="font-serif text-2xl font-bold text-black">Our Services</h2>
+              </div>
+            </div>
+
+            <p className="mt-5 text-sm font-semibold text-black">
+              Gazette360 provides assistance with:
+            </p>
+
+            <ul className="mt-4 space-y-3">
+              {ourServicesList.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-800 font-medium">
+                  <CheckCircle2 size={17} className="text-[#8f6a00] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 pt-4 border-t border-black/10 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              The documentation and publication requirements may vary depending on the applicant&apos;s circumstances and the rules of the concerned authority.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Gazette360? */}
+      <section className="py-16 md:py-20 bg-zinc-50 border-y border-zinc-200">
+        <div className="container-shell">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="eyebrow">Our Approach</p>
+            <h2 className="display mt-2 text-3xl sm:text-4xl md:text-5xl font-bold text-black">
+              Why Choose Gazette360?
+            </h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "100% Online & Remote Assistance",
-                desc: "Complete your entire application from the comfort of your home. You share scanned copies securely, and our team handles all coordination.",
-                icon: Zap,
-              },
-              {
-                title: "Experienced Legal Specialists",
-                desc: "Our drafting team possesses specialized mastery in Gazette regulations, preventing costly clerical errors and formatting rejections.",
-                icon: Scale,
-              },
-              {
-                title: "Nationwide Pan-India Coverage",
-                desc: "Whether you reside in Delhi, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, or a tier-3 town, our service extends to all 28 states and 8 UTs.",
-                icon: MapPin,
-              },
-              {
-                title: "Strict Confidentiality & Privacy",
-                desc: "Your personal identification documents and declarations are stored with bank-grade encryption and restricted, time-limited access.",
-                icon: Lock,
-              },
-              {
-                title: "Real-Time Application Tracking",
-                desc: "Track the progress of your application online anytime with your unique tracking reference code.",
-                icon: Clock,
-              },
-              {
-                title: "Dedicated Client Desk",
-                desc: "Direct access to our specialists via phone and WhatsApp for immediate answers to all documentation queries.",
-                icon: Users,
-              },
-            ].map((f) => {
-              const Icon = f.icon;
+            {whyChooseReasons.map((reason) => {
+              const Icon = reason.icon;
               return (
                 <div
-                  key={f.title}
-                  className="rounded-2xl border border-slate-200 bg-[var(--cream)]/30 p-6 transition hover:bg-white hover:border-[var(--gold)] hover:shadow-md"
+                  key={reason.title}
+                  className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 shadow-xs transition hover:border-[var(--gold)] hover:shadow-md"
                 >
-                  <div className="grid size-11 place-items-center rounded-xl bg-[var(--navy)] text-[var(--gold-light)] mb-4">
+                  <div className="grid size-12 place-items-center rounded-xl bg-black text-[var(--gold)] mb-4">
                     <Icon size={22} />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[var(--navy)]">{f.title}</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{f.desc}</p>
+                  <h3 className="font-serif text-xl font-bold text-black">{reason.title}</h3>
+                  <p className="mt-2.5 text-sm text-zinc-600 leading-relaxed">{reason.desc}</p>
                 </div>
               );
             })}
@@ -240,68 +233,97 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Nationwide Service Availability */}
-      <section className="py-16 md:py-20 bg-[var(--navy)] text-white">
-        <div className="container-shell">
-          <div className="grid gap-10 lg:grid-cols-2 items-center">
-            <div>
-              <p className="eyebrow !text-[var(--gold-light)]">Pan India Reach</p>
-              <h2 className="display mt-2 text-3xl sm:text-4xl md:text-5xl font-bold">
-                Serving All 28 States & 8 Union Territories
-              </h2>
-              <p className="mt-5 text-slate-300 leading-relaxed text-base sm:text-lg">
-                Because the Gazette of India is the sovereign statutory gazette published by the Government of India, our services are valid and applicable across the entirety of the nation.
-              </p>
-              <p className="mt-4 text-slate-300 leading-relaxed text-sm">
-                We also arrange mandatory regional newspaper notices in local state languages (Telugu in AP/Telangana, Kannada in Karnataka, Marathi in Maharashtra, Tamil in Tamil Nadu, Hindi in Delhi/UP/Rajasthan, Gujarati in Gujarat, Bengali in West Bengal).
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="gold" size="lg" className="font-bold">
-                  <Link href="/locations">Explore State-Wise Information</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="border-white/20 bg-white/10 text-white hover:bg-white/20 font-bold">
-                  <Link href="/contact">Contact Our Office</Link>
-                </Button>
-              </div>
+      {/* Our Mission & Our Vision */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="container-shell grid gap-8 md:grid-cols-2">
+          <div className="rounded-3xl border border-zinc-200 bg-[var(--cream)] p-8 sm:p-10 shadow-sm hover:border-[var(--gold)] transition">
+            <div className="grid size-12 place-items-center rounded-xl bg-black text-[var(--gold)] mb-5">
+              <Award size={24} />
             </div>
+            <p className="eyebrow">Purpose</p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black mt-1">
+              Our Mission
+            </h2>
+            <p className="mt-4 text-zinc-700 leading-relaxed text-base">
+              To simplify Gazette publication and name-change documentation through professional assistance, advocate-guided support and a transparent, client-focused process.
+            </p>
+          </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur-sm space-y-4">
-              <h3 className="font-serif text-xl font-bold text-[var(--gold-light)]">
-                Key Jurisdictions Served
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Andhra Pradesh & Telangana
+          <div className="rounded-3xl border border-zinc-200 bg-[var(--cream)] p-8 sm:p-10 shadow-sm hover:border-[var(--gold)] transition">
+            <div className="grid size-12 place-items-center rounded-xl bg-black text-[var(--gold)] mb-5">
+              <ShieldCheck size={24} />
+            </div>
+            <p className="eyebrow">Direction</p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black mt-1">
+              Our Vision
+            </h2>
+            <p className="mt-4 text-zinc-700 leading-relaxed text-base">
+              To become a trusted name in Gazette publication and identity-related documentation services, recognised for professionalism, reliability and client satisfaction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Commitment & Nationwide Availability */}
+      <section className="py-16 md:py-20 bg-black text-white border-y-4 border-[var(--gold)]">
+        <div className="container-shell grid gap-10 lg:grid-cols-2 items-center">
+          <div className="space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-black">
+              <HeartHandshake size={14} />
+              <span>Our Promise</span>
+            </div>
+            <h2 className="display text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+              Our Commitment
+            </h2>
+            <p className="text-zinc-200 leading-relaxed text-base sm:text-lg">
+              At Gazette360, we understand that your name represents your identity, your history and your future.
+            </p>
+            <p className="text-zinc-300 leading-relaxed text-base">
+              We are committed to helping you navigate the documentation process with clarity, care and confidence.
+            </p>
+            <p className="text-zinc-300 leading-relaxed text-base">
+              From understanding the requirements to preparing the necessary documents and coordinating publication formalities, we strive to make your journey easier and more organised.
+            </p>
+
+            <div className="pt-3 border-t border-white/15">
+              <p className="font-serif text-xl font-bold text-[var(--gold)]">
+                Gazette360 – A Unit of Vakil360
+              </p>
+              <p className="text-sm text-zinc-300 mt-1">
+                Your Name. Your Identity. Guided by Legal Professionals.
+              </p>
+            </div>
+          </div>
+
+          {/* Office & Pan-India Support Card */}
+          <div className="rounded-3xl border border-white/15 bg-zinc-900/90 p-7 sm:p-9 space-y-5">
+            <h3 className="font-serif text-2xl font-bold text-[var(--gold)]">
+              Nationwide &amp; NRI Support Offices
+            </h3>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Serving individuals and families across all Indian states &amp; union territories as well as Non-Resident Indians (NRIs), backed by our offices in New Delhi and Hyderabad.
+            </p>
+
+            <div className="space-y-4 text-xs sm:text-sm text-zinc-200">
+              <div className="flex items-start gap-3 rounded-xl bg-white/5 p-4 border border-white/10">
+                <MapPin size={18} className="text-[var(--gold)] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-white">{siteConfig.officeAddress.title}</p>
+                  <p>{siteConfig.officeAddress.contactPerson}</p>
+                  {siteConfig.officeAddress.lines.map((l) => (
+                    <p key={l}>{l}</p>
+                  ))}
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Karnataka & Bengaluru
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Maharashtra & Mumbai
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Delhi NCR & Haryana
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Tamil Nadu & Chennai
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Uttar Pradesh & Bihar
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  Gujarat & Rajasthan
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={15} className="text-[var(--gold-light)] shrink-0" />
-                  West Bengal & East India
+              </div>
+
+              <div className="flex items-start gap-3 rounded-xl bg-white/5 p-4 border border-white/10">
+                <MapPin size={18} className="text-[var(--gold)] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-white">{siteConfig.hyderabadAddress.title}</p>
+                  <p>{siteConfig.hyderabadAddress.contactPerson}</p>
+                  {siteConfig.hyderabadAddress.lines.map((l) => (
+                    <p key={l}>{l}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -309,68 +331,71 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Trust, Confidentiality & Customer Support */}
+      {/* Important Information Notice & Contact Channels */}
       <section className="py-16 md:py-20 bg-white">
-        <div className="container-shell max-w-4xl space-y-8">
-          <div className="text-center">
-            <p className="eyebrow">Data Privacy & Ethics</p>
-            <h2 className="display mt-2 text-3xl sm:text-4xl font-bold text-[var(--navy)]">
-              Our Trust & Confidentiality Promise
-            </h2>
+        <div className="container-shell max-w-4xl space-y-10">
+          {/* Important Information Block from About Us.docx */}
+          <div className="rounded-3xl border-2 border-black bg-[var(--cream)] overflow-hidden shadow-md">
+            <div className="bg-[var(--gold)] px-6 py-3.5 border-b-2 border-black flex items-center gap-2.5">
+              <span className="grid size-8 place-items-center rounded-lg bg-black text-[var(--gold)]">
+                <AlertTriangle size={18} />
+              </span>
+              <h2 className="font-serif text-xl font-bold text-black">
+                Important Information
+              </h2>
+            </div>
+            <div className="p-6 sm:p-8 bg-white text-sm sm:text-base leading-relaxed text-zinc-800">
+              <p>
+                Gazette360 is a private documentation assistance service and is not a government department or an official Gazette authority. Gazette publication is subject to the applicable rules, requirements and approval of the concerned government authority. Publication timelines and outcomes are determined by the relevant authority.
+              </p>
+            </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-[var(--cream)]/40 p-8 space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
-            <p>
-              We treat your identification documents, affidavits, and family details with the highest level of care. All customer records are stored securely with time-limited authorization and are used solely for the preparation of your statutory publication dossier.
-            </p>
-            <p>
-              We do not sell, distribute, or publicly expose personal information. Once your Gazette notification is officially printed and delivered, sensitive application files are archived securely.
-            </p>
-          </div>
-
-          {/* Real Contact Details from Project Config */}
-          <div className="grid gap-4 sm:grid-cols-3 pt-4">
-            <div className="rounded-2xl border border-slate-200 p-5 text-center bg-white shadow-xs">
-              <Phone className="mx-auto text-[#8b6828] mb-2" size={24} />
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Phone</p>
-              <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="mt-1 block font-bold text-[var(--navy)] hover:underline">
+          {/* Direct Contact Channels */}
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-zinc-200 p-5 text-center bg-white shadow-xs">
+              <Phone className="mx-auto text-[#8f6a00] mb-2" size={24} />
+              <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Phone</p>
+              <a href={telUrl()} className="mt-1 block font-bold text-black hover:underline">
                 {siteConfig.phone}
               </a>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-5 text-center bg-white shadow-xs">
+            <div className="rounded-2xl border border-zinc-200 p-5 text-center bg-white shadow-xs">
               <MessageCircle className="mx-auto text-emerald-600 mb-2" size={24} />
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">WhatsApp</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">WhatsApp</p>
               <a
-                href={whatsappUrl("Hi, I would like guidance from Gazette Legal Services.")}
+                href={whatsappUrl("Hi, I would like guidance from Gazette360.")}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 block font-bold text-[var(--navy)] hover:underline"
+                className="mt-1 block font-bold text-black hover:underline"
               >
-                +91 {siteConfig.whatsapp}
+                {siteConfig.whatsappDisplay}
               </a>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-5 text-center bg-white shadow-xs">
-              <Mail className="mx-auto text-[#8b6828] mb-2" size={24} />
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Email</p>
-              <a href={`mailto:${siteConfig.email}`} className="mt-1 block font-bold text-[var(--navy)] hover:underline truncate">
+            <div className="rounded-2xl border border-zinc-200 p-5 text-center bg-white shadow-xs">
+              <Mail className="mx-auto text-[#8f6a00] mb-2" size={24} />
+              <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Email</p>
+              <a href={`mailto:${siteConfig.email}`} className="mt-1 block font-bold text-black hover:underline break-all">
                 {siteConfig.email}
               </a>
             </div>
           </div>
 
-          <div className="text-center pt-6">
+          <div className="text-center pt-2 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="lg" className="font-bold shadow-md">
               <Link href="/apply">
                 Start an Enquiry Today <ArrowRight size={18} />
               </Link>
             </Button>
+            <Button asChild variant="outline" size="lg" className="font-bold">
+              <Link href="/legal-disclaimer">Read Legal Disclaimer</Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Schema.org Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}

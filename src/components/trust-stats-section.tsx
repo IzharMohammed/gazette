@@ -4,19 +4,19 @@ const stats = [
   {
     number: "25,000+",
     label: "Happy Clients",
-    description: "Successfully guided across India",
+    description: "Guided across India",
     icon: Users,
   },
   {
     number: "100%",
     label: "Confidential",
-    description: "Encrypted, restricted document handling",
+    description: "Restricted, careful document handling",
     icon: ShieldCheck,
   },
   {
     number: "Fast",
     label: "Processing",
-    description: "Dedicated drafting & swift dossier filing",
+    description: "Prompt drafting & dossier preparation",
     icon: Zap,
   },
   {
@@ -29,29 +29,26 @@ const stats = [
 
 export function TrustStatsSection() {
   return (
-    <section className="bg-[var(--navy)] text-white py-12 md:py-16 border-y border-white/10 relative overflow-hidden">
-      {/* Decorative gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent pointer-events-none" />
-
+    <section className="bg-black text-white py-12 md:py-16 border-y border-[var(--gold)]/30 relative overflow-hidden">
       <div className="container-shell relative">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="group flex flex-col items-center text-center p-4 rounded-2xl bg-white/5 border border-white/10 transition-all hover:bg-white/10 hover:border-[var(--gold)]/40 hover:-translate-y-1"
+                className="group flex flex-col items-center text-center p-5 rounded-2xl bg-white/5 border border-white/15 transition-all hover:bg-white/10 hover:border-[var(--gold)] hover:-translate-y-1"
               >
-                <div className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-[var(--gold-light)]/10 text-[var(--gold-light)] mb-3 border border-[var(--gold)]/30 group-hover:scale-110 transition-transform">
+                <div className="grid size-12 place-items-center rounded-xl bg-[var(--gold)] text-black mb-3 shadow-md group-hover:scale-110 transition-transform">
                   <Icon size={24} />
                 </div>
                 <div className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
                   {stat.number}
                 </div>
-                <div className="text-sm font-semibold text-[var(--gold-light)] uppercase tracking-wider mt-1">
+                <div className="text-sm font-bold text-[var(--gold)] uppercase tracking-wider mt-1">
                   {stat.label}
                 </div>
-                <p className="text-xs text-slate-300 mt-1 max-w-[180px] leading-relaxed">
+                <p className="text-xs text-zinc-300 mt-1 max-w-[190px] leading-relaxed">
                   {stat.description}
                 </p>
               </div>

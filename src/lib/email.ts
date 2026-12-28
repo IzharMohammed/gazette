@@ -12,7 +12,7 @@ function escapeHtml(value: string) {
 
 function row(label: string, value: string | null) {
   if (!value) return "";
-  return `<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e7eb;color:#475569;width:140px">${escapeHtml(label)}</th><td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#0f172a">${escapeHtml(value)}</td></tr>`;
+  return `<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e7eb;color:#475569;width:140px">${escapeHtml(label)}</th><td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#000000">${escapeHtml(value)}</td></tr>`;
 }
 
 export async function sendLeadNotification(lead: Lead) {
@@ -31,23 +31,24 @@ export async function sendLeadNotification(lead: Lead) {
     from,
     to: [recipient],
     replyTo: lead.email || undefined,
-    subject: `New website enquiry — ${safeService}`,
+    subject: `New Gazette360 enquiry — ${safeService}`,
     html: `
       <!doctype html>
       <html lang="en">
-        <body style="margin:0;background:#f7f4ed;font-family:Arial,sans-serif;color:#15202b">
+        <body style="margin:0;background:#fffdf5;font-family:Arial,sans-serif;color:#111111">
           <div style="max-width:640px;margin:0 auto;padding:32px 16px">
-            <div style="background:#102a43;color:white;border-radius:14px 14px 0 0;padding:24px">
-              <p style="margin:0 0 6px;color:#e8c982;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Website enquiry</p>
-              <h1 style="margin:0;font-family:Georgia,serif;font-size:28px">A new customer would like to connect</h1>
+            <div style="background:#000000;color:white;border-radius:14px 14px 0 0;padding:24px;border-bottom:4px solid #ffc400">
+              <p style="margin:0 0 6px;color:#ffc400;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Gazette360 – Website Enquiry</p>
+              <h1 style="margin:0;font-family:Georgia,serif;font-size:26px">A new customer would like to connect</h1>
             </div>
-            <div style="background:white;border:1px solid #e3ded3;border-top:0;border-radius:0 0 14px 14px;padding:24px">
+            <div style="background:white;border:1px solid #e5e5e5;border-top:0;border-radius:0 0 14px 14px;padding:24px">
               <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">
                 ${row("Name", lead.name)}
                 ${row("Phone", lead.phone)}
                 ${row("Email", lead.email)}
                 ${row("City", lead.city)}
                 ${row("Service", lead.service)}
+                ${row("Tracking Code", lead.tracking_code)}
                 ${row("Message", lead.message)}
                 ${row("Lead ID", lead.id)}
               </table>
