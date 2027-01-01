@@ -14,8 +14,8 @@ export async function createAdminToken(email: string) {
   return new SignJWT({ role: "admin", email }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("8h").setIssuer("gazette-admin").setAudience("gazette-admin").sign(secret());
 }
 
-export async function createUploadToken(leadId: string) {
-  return new SignJWT({ purpose: "lead-upload", leadId }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("30m").setIssuer("gazette-upload").setAudience("gazette-upload").sign(secret());
+export async function createUploadToken(leadId: string, notifyAfterUpload = false) {
+  return new SignJWT({ purpose: "lead-upload", leadId, notifyAfterUpload }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("30m").setIssuer("gazette-upload").setAudience("gazette-upload").sign(secret());
 }
 
 export async function verifyUploadToken(token?: string) {

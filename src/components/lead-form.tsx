@@ -157,6 +157,7 @@ export function LeadForm({
       old_name: isNameChange ? formData.oldName.trim() : undefined,
       new_name: isNameChange ? formData.newName.trim() : undefined,
       name_change_type: isNameChange ? formData.nameChangeType.trim() : undefined,
+      hasDocument: Boolean(documentFile?.size),
       company: formData.company,
     };
 
@@ -175,6 +176,7 @@ export function LeadForm({
       }
 
       if (documentFile instanceof File && documentFile.size > 0) {
+        let registered = false;
         try {
           const signed = await fetch("/api/uploads/sign", {
             method: "POST",
@@ -217,6 +219,7 @@ export function LeadForm({
                   size: documentFile.size,
                 }),
               });
+              registered = completed.ok;
               if (!completed.ok) throw new Error("Attachment registration failed");
             }
           }
@@ -224,6 +227,15 @@ export function LeadForm({
           setUploadWarning(
             "Your enquiry was saved, but the optional attachment upload failed. You can share documents securely on WhatsApp."
           );
+        } finally {
+          if (!registered) {
+            await fetch("/api/uploads/complete", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ token: result.uploadToken, failed: true }),
+              keepalive: true,
+            }).catch(() => undefined);
+          }
         }
       }
 

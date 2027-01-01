@@ -21,6 +21,7 @@ const schema = z.object({
   old_name: z.string().trim().max(100).optional().or(z.literal("")),
   new_name: z.string().trim().max(100).optional().or(z.literal("")),
   name_change_type: z.string().trim().max(100).optional().or(z.literal("")),
+  hasDocument: z.boolean().optional(),
   company: z.string().max(0).optional(),
 });
 
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
 
     const created = await createLead(leadInput);
     try {
-      await sendLeadNotification({
+      if (!data.hasDocument) await sendLeadNotification({
         ...leadInput,
         id: created.id,
         tracking_code: created.tracking_code,
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
         ok: true,
         leadId: created.id,
         trackingCode: created.tracking_code,
-        uploadToken: await createUploadToken(created.id),
+        uploadToken: await createUploadToken(created.id, data.hasDocument),
       },
       { status: 201 }
     );

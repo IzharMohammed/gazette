@@ -124,3 +124,11 @@ export async function privateDocument(id: string) {
     where id = ${id}::uuid and visibility = 'private' and lead_id is not null`;
   return file;
 }
+
+export async function getLeadForNotification(id: string) {
+  const sql = database();
+  const [lead] = await sql<Lead[]>`
+    select id, name, phone, email, city, service, message, status, tracking_code, created_at
+    from leads where id = ${id}::uuid`;
+  return lead;
+}

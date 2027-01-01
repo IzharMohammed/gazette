@@ -16,7 +16,9 @@ function row(label: string, value: string | null) {
   return `<tr><th style="padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #e5e7eb;color:#475569;width:140px">${escapeHtml(label)}</th><td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#000000">${escapeHtml(value)}</td></tr>`;
 }
 
-export async function sendLeadNotification(lead: Lead) {
+export type LeadAttachment = { filename: string; content: Buffer; contentType: string };
+
+export async function sendLeadNotification(lead: Lead, attachment?: LeadAttachment, documentNote?: string) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const configuredRecipient = process.env.LEAD_NOTIFICATION_EMAIL?.trim() ?? "";
   const inbox = configuredRecipient.match(/<([^<>]+)>$/)?.[1]?.trim() ?? configuredRecipient;
@@ -39,6 +41,7 @@ export async function sendLeadNotification(lead: Lead) {
   const resend = new Resend(apiKey);
   const { data, error } = await resend.emails.send({
     from,
+    attachments: attachment ? [attachment] : undefined,
     to: [recipient],
     replyTo: lead.email || undefined,
     subject: `New Gazette360 enquiry — ${safeService}`,
@@ -60,6 +63,7 @@ export async function sendLeadNotification(lead: Lead) {
                 ${row("Service", lead.service)}
                 ${row("Tracking Code", lead.tracking_code)}
                 ${row("Message", lead.message)}
+                ${row("Document", attachment?.filename ?? documentNote ?? null)}
                 ${row("Lead ID", lead.id)}
               </table>
               <p style="margin:20px 0 0;color:#64748b;font-size:12px;line-height:1.6">This enquiry is also stored in the protected admin dashboard. Replying to this email will reply to the customer when they supplied an email address.</p>
@@ -67,7 +71,7 @@ export async function sendLeadNotification(lead: Lead) {
           </div>
         </body>
       </html>`,
-  });
+  }, { idempotencyKey: `enquiry/${lead.id}` });
 
   if (error) throw new Error(`Resend error: ${error.message}`);
   return { sent: true, id: data?.id };

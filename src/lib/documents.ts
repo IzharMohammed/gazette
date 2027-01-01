@@ -17,12 +17,12 @@ export function cloudRequest(action: string, params: Record<string, string>) {
   };
 }
 
-export async function fetchDocument(key: string) {
+export async function fetchDocument(key: string, signal?: AbortSignal) {
   const { uploadUrl, fields } = cloudRequest("download", {
     public_id: key, type: "authenticated", attachment: "true",
     expires_at: String(Math.floor(Date.now() / 1000) + 60),
   });
-  return fetch(uploadUrl + "?" + new URLSearchParams(fields), { cache: "no-store" });
+  return fetch(uploadUrl + "?" + new URLSearchParams(fields), { cache: "no-store", signal });
 }
 
 // Check metadata without opening or cancelling a download stream in Next.js.
