@@ -18,7 +18,10 @@ function row(label: string, value: string | null) {
 
 export async function sendLeadNotification(lead: Lead) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const recipient = process.env.LEAD_NOTIFICATION_EMAIL?.trim();
+  const configuredRecipient = process.env.LEAD_NOTIFICATION_EMAIL?.trim() ?? "";
+  const inbox = configuredRecipient.match(/<([^<>]+)>$/)?.[1]?.trim() ?? configuredRecipient;
+  // Never route customer details to the Resend sandbox sender.
+  const recipient = /@resend\.dev$/i.test(inbox) ? "shaikvakil360@gmail.com" : inbox;
   // Older deployments use a display name, a malformed sender or Resend's sandbox.
   const configured = process.env.RESEND_FROM_EMAIL?.trim() ?? "";
   const address = configured.match(/<([^<>]+)>$/)?.[1]?.trim() ?? configured;
@@ -27,7 +30,7 @@ export async function sendLeadNotification(lead: Lead) {
     : "notifications@gazettepublicationservices.com";
   const from = `Gazette360 <${sender}>`;
 
-  if (!apiKey || !recipient) {
+  if (!apiKey || !z.email().safeParse(recipient).success) {
     console.warn("Lead email skipped: RESEND_API_KEY or LEAD_NOTIFICATION_EMAIL is not configured");
     return { sent: false, reason: "not-configured" as const };
   }
