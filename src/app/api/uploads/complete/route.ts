@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { verifyUploadToken } from "@/lib/auth";
 import { createMedia } from "@/lib/db";
-import { documentSchema, fetchDocument } from "@/lib/documents";
+import { documentSchema, verifyCloudDocument } from "@/lib/documents";
 import { r2Bucket, r2Client } from "@/lib/r2";
 
 const schema = documentSchema.extend({ key: z.string().max(300) });
@@ -20,10 +20,7 @@ export async function POST(request: Request) {
   try {
     const cloud = !process.env.S3_ENDPOINT;
     if (cloud) {
-      const file = await fetchDocument(key);
-      const length = Number(file.headers.get("content-length"));
-      await file.body?.cancel();
-      if (!file.ok || length !== size) throw new Error("File verification failed");
+      await verifyCloudDocument(key, size);
     } else {
       const file = await r2Client().send(new HeadObjectCommand({ Bucket: r2Bucket(), Key: key }));
       if (file.ContentLength !== size || file.ContentType !== contentType) throw new Error("File verification failed");
@@ -33,7 +30,8 @@ export async function POST(request: Request) {
       visibility: "private", lead_id: session.leadId as string, size_bytes: size,
     });
     return NextResponse.json({ ok: true, id: media.id });
-  } catch {
+  } catch (error) {
+    console.error("Attachment registration failed", error instanceof Error ? error.name : "Unknown error");
     return NextResponse.json({ error: "Attachment could not be verified or saved" }, { status: 502 });
   }
 }

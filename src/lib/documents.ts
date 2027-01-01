@@ -24,3 +24,25 @@ export async function fetchDocument(key: string) {
   });
   return fetch(uploadUrl + "?" + new URLSearchParams(fields), { cache: "no-store" });
 }
+
+// Check metadata without opening or cancelling a download stream in Next.js.
+export async function verifyCloudDocument(key: string, size: number) {
+  const { cloudName, apiKey, apiSecret } = cloudinaryConfig();
+  const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString("base64");
+  const response = await fetch(
+    `https://api.cloudinary.com/v1_1/${cloudName}/resources/raw/authenticated/${encodeURIComponent(key)}`,
+    {
+      headers: { Authorization: `Basic ${auth}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  if (!response.ok) {
+    console.error("Cloudinary metadata lookup failed", response.status);
+    throw new Error("File lookup failed");
+  }
+  const file = await response.json();
+  if (file.public_id !== key || file.type !== "authenticated" || file.bytes !== size) {
+    throw new Error("File verification failed");
+  }
+}

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { Resend } from "resend";
 import type { Lead } from "@/lib/db";
 
@@ -16,12 +17,18 @@ function row(label: string, value: string | null) {
 }
 
 export async function sendLeadNotification(lead: Lead) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.LEAD_NOTIFICATION_EMAIL;
-  const from = process.env.RESEND_FROM_EMAIL;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const recipient = process.env.LEAD_NOTIFICATION_EMAIL?.trim();
+  // Older deployments use a display name, a malformed sender or Resend's sandbox.
+  const configured = process.env.RESEND_FROM_EMAIL?.trim() ?? "";
+  const address = configured.match(/<([^<>]+)>$/)?.[1]?.trim() ?? configured;
+  const sender = z.email().safeParse(address).success && /@gazettepublicationservices\.com$/i.test(address)
+    ? address
+    : "notifications@gazettepublicationservices.com";
+  const from = `Gazette360 <${sender}>`;
 
-  if (!apiKey || !recipient || !from) {
-    console.warn("Lead email skipped: RESEND_API_KEY, LEAD_NOTIFICATION_EMAIL, or RESEND_FROM_EMAIL is not configured");
+  if (!apiKey || !recipient) {
+    console.warn("Lead email skipped: RESEND_API_KEY or LEAD_NOTIFICATION_EMAIL is not configured");
     return { sent: false, reason: "not-configured" as const };
   }
 
