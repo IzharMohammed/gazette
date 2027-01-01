@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -17,18 +18,11 @@ import { ImportantNotice } from "@/components/important-notice";
 import { LeadForm } from "@/components/lead-form";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Gazette Name Change Online India | Complete Procedure, Documents & Filing",
-  description:
-    "Apply for Gazette Name Change in India online. End-to-end legal assistance for affidavit drafting, newspaper publication, and official Central Gazette notification.",
-  alternates: { canonical: "/name-change" },
-  openGraph: {
-    title: "Gazette Name Change Online in India | Complete Procedure & Documents",
-    description:
-      "Official Central Gazette notification for legal name change across India. Legally accepted for Passport, Aadhaar, PAN, and Bank updates.",
-    url: "/name-change",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/name-change",
+  "Gazette Name Change in India – Steps and Documents",
+  "Review the name change process in India, from preparing an affidavit and newspaper notice to submitting documents for Gazette publication.",
+);
 
 const requiredDocuments = [
   {

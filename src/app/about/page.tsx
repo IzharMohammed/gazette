@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -23,18 +24,11 @@ import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "About Us | Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-  description:
-    "Gazette360 – Gazette Publication Services, a unit of Vakil360. Professionally guided, advocate-supported name change documentation and Gazette publication assistance across India and for NRIs.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Us | Gazette360 – Gazette Publication Services",
-    description:
-      "Professionally Guided. Advocate-Supported. Documentation Made Simple. Dedicated Gazette publication unit of Vakil360.",
-    url: "/about",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/about",
+  "About Gazette360 and Our Documentation Team",
+  "Meet the Gazette360 team and learn how we help applicants prepare affidavits, newspaper notices and Gazette publication documents across India.",
+);
 
 const ourServicesList = [
   "Gazette Publication for Name Change",

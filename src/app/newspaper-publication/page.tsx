@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -22,18 +23,11 @@ import { ImportantNotice } from "@/components/important-notice";
 import { LeadForm } from "@/components/lead-form";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Newspaper Publication for Name Change & Legal Notices in India | Ad Booking",
-  description:
-    "Publish name change ads, surname change notices, property notices, and legal advertisements in leading national and regional daily newspapers across India.",
-  alternates: { canonical: "/newspaper-publication" },
-  openGraph: {
-    title: "Newspaper Publication for Name Change & Legal Notices in India",
-    description:
-      "Statutory classified and display advertisements published in recognized English and vernacular newspapers pan India with guaranteed clippings.",
-    url: "/newspaper-publication",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/newspaper-publication",
+  "Newspaper Ads for Name Changes and Legal Notices",
+  "Explore newspaper ad formats for name changes and legal notices. Get help drafting the notice and choosing regional or national newspapers in India.",
+);
 
 const adTypes = [
   {

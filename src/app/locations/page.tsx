@@ -1,21 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { locations } from "@/data/locations";
 
-export const metadata: Metadata = {
-  title: "PAN India Gazette Notification & Newspaper Services | State Directory",
-  description:
-    "Explore state-by-state Gazette Name Change procedures, regional newspaper guidelines, and stamp duty requirements across all major Indian states.",
-  alternates: { canonical: "/locations" },
-  openGraph: {
-    title: "PAN India Gazette Services | State & District Directory",
-    description:
-      "Find local newspaper publication requirements and Gazette of India assistance for your state.",
-    url: "/locations",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/locations",
+  "Gazette Name Change Services by State",
+  "Explore state-by-state Gazette Name Change procedures, regional newspaper guidelines, and stamp duty requirements across all major Indian states.",
+);
 
 export default function LocationsDirectoryPage() {
   return (

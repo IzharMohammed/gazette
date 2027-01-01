@@ -194,7 +194,7 @@ export function Footer() {
       {/* Statutory Disclaimer & Copyright */}
       <div className="container-shell mt-12 border-t border-white/15 pt-6 space-y-3">
         <p className="text-[11px] leading-relaxed text-zinc-400">
-          <strong className="text-[var(--gold)]">Legal Disclaimer:</strong> Gazette360.in is a private documentation and application assistance service. We are not a government department or an official Gazette office. Gazette notification, publication and approval are subject to the applicable government authority&apos;s rules and processing. We do not guarantee approval or a specific publication date.
+          <strong className="text-[var(--gold)]">Legal Disclaimer:</strong> Gazette360 is a private documentation and application assistance service. We are not a government department or an official Gazette office. Gazette notification, publication and approval are subject to the applicable government authority&apos;s rules and processing. We do not guarantee approval or a specific publication date.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-400 gap-2">
           <span>

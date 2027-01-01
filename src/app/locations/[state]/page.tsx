@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,16 +32,7 @@ export async function generateMetadata({
   const loc = getLocation(stateSlug);
   if (!loc) return {};
 
-  return {
-    title: loc.metaTitle,
-    description: loc.metaDescription,
-    alternates: { canonical: `/locations/${loc.slug}` },
-    openGraph: {
-      title: loc.metaTitle,
-      description: loc.metaDescription,
-      url: `/locations/${loc.slug}`,
-    },
-  };
+  return pageMetadata(`/locations/${loc.slug}`, `Gazette Name Change in ${loc.name}`, loc.metaDescription);
 }
 
 export default async function StateLocationPage({
@@ -54,16 +46,11 @@ export default async function StateLocationPage({
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "LegalService",
-    name: `Gazette Legal Services ${loc.name}`,
+    "@type": "Service",
+    name: `Gazette name change assistance in ${loc.name}`,
     description: loc.metaDescription,
     url: `${siteConfig.url}/locations/${loc.slug}`,
-    telephone: siteConfig.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: loc.name,
-      addressCountry: "IN",
-    },
+    provider: { "@id": `${siteConfig.url}/#organization` },
     areaServed: {
       "@type": "AdministrativeArea",
       name: loc.name,

@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { AppointmentForm } from "@/components/appointment-form";
 
-export const metadata: Metadata = {
-  title: "Book a Legal Consultation Appointment | Gazette Legal Services",
-  description: "Schedule a one-on-one consultation for Gazette publication, newspaper notices, and legal documentation.",
-  alternates: { canonical: "/appointments" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/appointments",
+  "Book a Gazette Publication Consultation",
+  "Schedule a one-on-one consultation for Gazette publication, newspaper notices, and legal documentation.",
+);
 
 export default function AppointmentsPage() {
   return (

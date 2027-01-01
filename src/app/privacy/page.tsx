@@ -1,12 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalDocumentPage, type LegalSection } from "@/components/legal-doc-layout";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Gazette360 – Gazette Publication Services",
-  description:
-    "Read the official Privacy Policy of Gazette360 – Gazette Publication Services (A Unit of Vakil360) detailing how personal information and identity documents are collected, used, and safeguarded.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "Read the official Privacy Policy of Gazette360 – Gazette Publication Services (A Unit of Vakil360) detailing how personal information and identity documents are collected, used, and safeguarded.",
+);
 
 const privacySections: LegalSection[] = [
   {
@@ -329,7 +329,7 @@ const privacySections: LegalSection[] = [
     paragraphs: [
       "If you have any questions, concerns or requests relating to this Privacy Policy or the handling of your personal information, please contact:",
       "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-      "Website: www.gazettepublicationservices.com",
+      "Website: gazettepublicationservices.com",
       "Phone / WhatsApp: +91-9703773044",
       "Privacy Grievance Contact: +91-9703773044",
       "Email: inquiry@gazettepublicationservices.com",

@@ -1,12 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalDocumentPage, type LegalSection } from "@/components/legal-doc-layout";
 
-export const metadata: Metadata = {
-  title: "Legal Disclaimer | Gazette360 – Gazette Publication Services",
-  description:
-    "Read the official Legal Disclaimer for Gazette360 – Gazette Publication Services (A Unit of Vakil360). Understand our role as a private documentation assistance service.",
-  alternates: { canonical: "/legal-disclaimer" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/legal-disclaimer",
+  "Legal Disclaimer",
+  "Read the official Legal Disclaimer for Gazette360 – Gazette Publication Services (A Unit of Vakil360). Understand our role as a private documentation assistance service.",
+);
 
 const disclaimerSections: LegalSection[] = [
   {
@@ -261,7 +261,7 @@ const disclaimerSections: LegalSection[] = [
     paragraphs: [
       "For questions or clarification regarding this Legal Disclaimer, please contact:",
       "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-      "Website: www.gazettepublicationservices.com",
+      "Website: gazettepublicationservices.com",
       "Email: inquiry@gazettepublicationservices.com",
       "Phone / WhatsApp: +91-9703773044",
       "Gazette360 – Your Name. Your Identity. Guided by Legal Professionals.",

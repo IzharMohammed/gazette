@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Scale } from "lucide-react";
@@ -6,25 +7,18 @@ import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import { listCmsEntries } from "@/lib/db";
 
-export const metadata: Metadata = {
-  title: "Gazette and Publication Services | Central Gazette & Newspaper Notice",
-  description:
-    "Explore our complete suite of legal documentation services: Name Change Gazette, Surname Modification, Gender Change, Religion Change, and Newspaper Notices in India.",
-  alternates: { canonical: "/services" },
-  openGraph: {
-    title: "Gazette & Legal Documentation Services India",
-    description:
-      "Statutory Gazette of India publication and nationwide newspaper advertisement assistance.",
-    url: "/services",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/services",
+  "Gazette and Newspaper Publication Services",
+  "Explore Gazette publication services for name, surname, gender and religion changes, minor applications and newspaper notices in India.",
+);
 
 export const revalidate = 3600;
 
 export default async function ServicesPage() {
   let managed: Awaited<ReturnType<typeof listCmsEntries>> = [];
   try {
-    managed = await listCmsEntries("service", true);
+    managed = (await listCmsEntries("service", true)).filter((entry) => entry.slug);
   } catch {
     managed = [];
   }

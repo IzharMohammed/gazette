@@ -1,12 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalDocumentPage, type LegalSection } from "@/components/legal-doc-layout";
 
-export const metadata: Metadata = {
-  title: "Terms and Conditions | Gazette360 – Gazette Publication Services",
-  description:
-    "Read the complete Terms and Conditions governing access to and use of Gazette360 – Gazette Publication Services (A Unit of Vakil360).",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/terms",
+  "Terms and Conditions",
+  "Read the complete Terms and Conditions governing access to and use of Gazette360 – Gazette Publication Services (A Unit of Vakil360).",
+);
 
 const termsSections: LegalSection[] = [
   {
@@ -316,7 +316,7 @@ const termsSections: LegalSection[] = [
     paragraphs: [
       "For questions, service enquiries or clarification regarding these Terms, please contact:",
       "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-      "Website: www.gazettepublicationservices.com",
+      "Website: gazettepublicationservices.com",
       "Email: inquiry@gazettepublicationservices.com",
       "Phone / WhatsApp: +91-9703773044",
       "Address: Chamber No. 619, Gate No. 7, Patiala House Court, New Delhi - 110001.",

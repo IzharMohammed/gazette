@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 
 const nameChangeItems = [
   { name: "Name Change", href: "/name-change", icon: FileText },
-  { name: "Surname Change", href: "/name-change#surname", icon: UserCheck },
+  { name: "Surname Change", href: "/services/surname-change-gazette", icon: UserCheck },
   { name: "Gender Change", href: "/services/gender-change-gazette", icon: Shield },
   { name: "Public Notice", href: "/newspaper-publication#types", icon: AlertCircle },
   { name: "Religion Change", href: "/services/religion-change-gazette", icon: Compass },

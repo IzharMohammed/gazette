@@ -1,3 +1,4 @@
+import { pageMetadata, isTestPost } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,39 +31,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getCmsEntry("blog", slug).catch(() => null);
 
+  const path = `/blog/${slug}`;
   if (post) {
-    const image = mediaUrl(post.image_key);
-    return {
-      title: post.seo_title || post.title,
-      description: post.meta_description || post.excerpt,
-      alternates: { canonical: `/blog/${slug}` },
-      openGraph: {
-        type: "article",
-        title: post.title,
-        description: post.meta_description || post.excerpt || undefined,
-        publishedTime: post.created_at,
-        modifiedTime: post.updated_at,
-        images: image ? [{ url: image, alt: post.title }] : undefined,
-      },
-    };
+    return pageMetadata(path, post.seo_title || post.title,
+      post.meta_description || post.excerpt || post.body || post.title, {
+        image: mediaUrl(post.image_key), published: post.created_at, modified: post.updated_at,
+        noindex: isTestPost(post),
+      });
   }
-
-  const defaultPost = getDefaultBlogPost(slug);
-  if (defaultPost) {
-    return {
-      title: `${defaultPost.title} | ${siteConfig.name}`,
-      description: defaultPost.excerpt,
-      alternates: { canonical: `/blog/${slug}` },
-      openGraph: {
-        type: "article",
-        title: defaultPost.title,
-        description: defaultPost.excerpt,
-        publishedTime: defaultPost.created_at,
-      },
-    };
-  }
-
-  return {};
+  const guide = getDefaultBlogPost(slug);
+  return guide ? pageMetadata(path, guide.title, guide.excerpt, { published: guide.created_at }) : {};
 }
 
 export default async function BlogPostPage({
@@ -89,6 +67,7 @@ export default async function BlogPostPage({
     headline: title,
     description: excerpt,
     datePublished: createdAt,
+    dateModified: cmsPost?.updated_at ?? createdAt,
     image: image || undefined,
     author: {
       "@type": "Organization",

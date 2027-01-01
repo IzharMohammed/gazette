@@ -28,7 +28,7 @@ export function ImportantNotice({ compact = false }: { compact?: boolean }) {
           <div className="p-6 sm:p-7 bg-white flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 text-xs sm:text-sm leading-relaxed text-zinc-700 max-w-4xl">
               <p className="font-semibold text-black">
-                Gazette360.in is a private documentation and application assistance service. We are not a government department or an official Gazette office.
+                Gazette360 is a private documentation and application assistance service. We are not a government department or an official Gazette office.
               </p>
               <p>
                 Gazette notification, publication and approval are subject to the applicable government authority&apos;s rules and processing. We do not guarantee approval or a specific publication date.

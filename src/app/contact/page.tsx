@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone, Clock, MapPin, Globe } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -5,18 +7,11 @@ import { LeadForm } from "@/components/lead-form";
 import { getSettings } from "@/lib/db";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-  description:
-    "Contact Gazette360 – Gazette Publication Services (A Unit of Vakil360) in New Delhi or Hyderabad for Gazette Name Change, Surname Modification, and Newspaper Publication assistance.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Us | Gazette360 – Gazette Publication Services",
-    description:
-      "Connect with Advocate Shaik Mohammad Shafi and our legal documentation desk via Phone, WhatsApp, or Email.",
-    url: "/contact",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/contact",
+  "Contact Gazette360 in New Delhi and Hyderabad",
+  "Find phone, WhatsApp, email and office details for Gazette360 in New Delhi and Hyderabad. Ask about name changes, notices and Gazette applications.",
+);
 
 export const revalidate = 3600;
 
@@ -32,14 +27,8 @@ export default async function ContactPage() {
     "@type": "ContactPage",
     name: `Contact ${siteConfig.shortName}`,
     description: "Contact Gazette360 – Gazette Publication Services (A Unit of Vakil360) for Gazette publication assistance.",
-    mainEntity: {
-      "@type": "LegalService",
-      name: "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
-      telephone: siteConfig.phone,
-      email: siteConfig.email,
-      url: siteConfig.url,
-      openingHours: "Mo-Sa 09:00-19:00",
-    },
+    url: `${siteConfig.url}/contact`,
+    mainEntity: { "@id": `${siteConfig.url}/#organization` },
   };
 
   return (
@@ -182,6 +171,10 @@ export default async function ContactPage() {
               <p>Monday to Saturday: 9:00 AM – 7:00 PM IST</p>
               <p>Sunday: Online WhatsApp Support available for queries.</p>
             </div>
+
+            <Link href="/appointments" className="inline-block text-sm font-semibold underline underline-offset-4">
+              Book a Gazette publication consultation
+            </Link>
 
             {query && (
               <div className="rounded-2xl border border-zinc-200 overflow-hidden shadow-xs">

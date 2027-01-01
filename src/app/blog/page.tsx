@@ -1,3 +1,4 @@
+import { isTestPost, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
@@ -8,23 +9,16 @@ import { listCmsEntries } from "@/lib/db";
 /* eslint-disable @next/next/no-img-element -- images are served by the configured R2 public domain. */
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Gazette & Legal Documentation Blog | Step-by-Step Guides & Legal Insights",
-  description:
-    "Authoritative articles and step-by-step guides on Gazette of India name changes, newspaper ad formats, surname modifications, and document updates across India.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "Gazette & Legal Documentation Blog | Educational Guides",
-    description:
-      "Expert legal advice, newspaper ad requirements, and Gazette of India publication procedures.",
-    url: "/blog",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/blog",
+  "Gazette Name Change Guides and Document Checklists",
+  "Read practical guides to name changes in India, including sample newspaper notices, Gazette application steps and document checklists.",
+);
 
 export default async function BlogPage() {
   let cmsPosts: Awaited<ReturnType<typeof listCmsEntries>> = [];
   try {
-    cmsPosts = await listCmsEntries("blog", true);
+    cmsPosts = (await listCmsEntries("blog", true)).filter((post) => post.slug && !isTestPost(post));
   } catch {
     cmsPosts = [];
   }
@@ -103,7 +97,7 @@ export default async function BlogPage() {
             ))}
 
             {/* Always provide our rich educational cornerstone guides */}
-            {defaultBlogPosts.map((p) => (
+            {defaultBlogPosts.filter((guide) => !cmsPosts.some((post) => post.slug === guide.slug)).map((p) => (
               <article
                 key={p.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs transition duration-200 hover:-translate-y-1.5 hover:border-[var(--gold)] hover:shadow-xl"

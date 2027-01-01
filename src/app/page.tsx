@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -18,6 +19,12 @@ import { ServiceCardsSection } from "@/components/service-cards-section";
 import { TrustStatsSection } from "@/components/trust-stats-section";
 import { getSettings, listCmsEntries } from "@/lib/db";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
+
+export const metadata = pageMetadata(
+  "/",
+  "Gazette Publication and Name Change Services in India",
+  "Get help with name changes in India, from affidavit drafting and newspaper notices to Gazette publication. Compare plans and track your enquiry online.",
+);
 
 const processSteps = [
   {
@@ -83,6 +90,13 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: siteConfig.shortName,
+        url: siteConfig.url,
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+      }).replace(/</g, "\\u003c") }} />
       {/* Requirement 3: Hero Section – Two Image Slider */}
       <HeroSlider />
 

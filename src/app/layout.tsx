@@ -9,25 +9,6 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: "Gazette360 – Gazette Publication Services | Name Change Gazette India",
-    template: "%s | Gazette360 – Gazette Publication Services",
-  },
-  description:
-    "Gazette360 provides professional assistance with Gazette publication, name change, surname change, name correction, affidavit drafting and documentation services across India.",
-  keywords: [
-    "Gazette360",
-    "Gazette Publication Services",
-    "Gazette Name Change Online India",
-    "Gazette Notification for Name Change",
-    "Surname Change Gazette",
-    "Gender Change Gazette",
-    "Newspaper Publication for Name Change",
-    "Name Change Affidavit Online",
-    "Department of Publication Civil Lines Delhi",
-    "The Gazette of India Part IV",
-    "Vakil360",
-  ],
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -39,36 +20,6 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: "Gazette360 – Gazette Publication Services",
-    title: "Gazette360 – Gazette Publication Services | Name Change Gazette India",
-    description:
-      "Gazette360 provides professional assistance with Gazette publication, name change, surname change, name correction, affidavit drafting and documentation services across India.",
-    url: "/",
-    images: [
-      {
-        url: "/gazette-logo.png",
-        width: 1024,
-        height: 341,
-        alt: "Gazette360 – Gazette Publication Services Logo",
-      },
-      {
-        url: "/g360-icon.png",
-        width: 1024,
-        height: 1024,
-        alt: "Gazette360 Icon",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gazette360 – Gazette Publication Services | Name Change Gazette India",
-    description:
-      "Gazette360 provides professional assistance with Gazette publication, name change, surname change, name correction, affidavit drafting and documentation services across India.",
-    images: ["/gazette-logo.png"],
-  },
   robots: { index: true, follow: true },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
@@ -79,11 +30,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const organization = {
     "@context": "https://schema.org",
     "@type": "LegalService",
+    "@id": `${siteConfig.url}/#organization`,
     name: "Gazette360 – Gazette Publication Services (A Unit of Vakil360)",
     url: siteConfig.url,
     logo: `${siteConfig.url}/gazette-logo.png`,
     telephone: siteConfig.phone,
     email: siteConfig.email,
+    priceRange: "₹3,500 - ₹7,500",
+    openingHours: "Mo-Sa 09:00-19:00",
     address: [
       {
         "@type": "PostalAddress",
@@ -105,16 +59,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       "@type": "Country",
       name: "India",
     },
-    serviceArea: {
-      "@type": "AdministrativeArea",
-      name: "India",
-    },
-    priceRange: "₹3,500 - ₹7,500",
-    openingHours: "Mo-Sa 09:00-19:00",
   };
 
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className="antialiased">
         <Header />
         {children}

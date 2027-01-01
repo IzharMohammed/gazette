@@ -31,7 +31,7 @@ const serviceLinks = [
   {
     title: "Surname Change",
     description: "Gazette notification for surname change or addition",
-    href: "/name-change#surname",
+    href: "/services/surname-change-gazette",
     icon: UserCheck,
   },
   {

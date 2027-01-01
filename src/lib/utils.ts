@@ -13,13 +13,20 @@ const normalizedWhatsappDigits = (() => {
   return digits || "919703773044";
 })();
 
+const domain = "gazettepublicationservices.com";
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+// Normalize the old www setting and starter template to the live domain.
+const origin = !configuredUrl || /^https?:\/\/(www\.)?(gazettepublicationservices\.com|example\.com)\/?$/i.test(configuredUrl)
+  ? `https://${domain}`
+  : new URL(configuredUrl).origin;
+
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "Gazette360 – Gazette Publication Services",
   shortName: "Gazette360",
   unit: "A Unit of Vakil360",
   tagline: "Your Name. Your Identity. Guided by Legal Professionals.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.gazettepublicationservices.com",
-  websiteDisplay: "www.gazettepublicationservices.com",
+  url: origin,
+  websiteDisplay: new URL(origin).hostname,
   phone: rawPhone,
   whatsapp: normalizedWhatsappDigits,
   whatsappDisplay: "+91-9703773044",

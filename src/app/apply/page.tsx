@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import {
   CheckCircle2,
@@ -11,13 +12,11 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LeadForm } from "@/components/lead-form";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Apply Online for Gazette Publication & Legal Services",
-  description:
-    "Submit your confidential enquiry for Gazette Name Change, Surname Modification, Gender Change, or Newspaper Publication in India.",
-  alternates: { canonical: "/apply" },
-  robots: { index: true, follow: true },
-};
+export const metadata: Metadata = pageMetadata(
+  "/apply",
+  "Apply Online for Gazette Publication Assistance",
+  "Submit a Gazette publication enquiry, upload a supporting document and get a tracking code for your application.",
+);
 
 export default async function ApplyPage({
   searchParams,

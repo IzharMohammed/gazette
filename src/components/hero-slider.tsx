@@ -72,11 +72,8 @@ export function HeroSlider() {
               </div>
 
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.12]">
-                INDIA&apos;S MOST TRUSTED{" "}
-                <span className="text-[var(--gold)]">
-                  GAZETTE NOTIFICATION
-                </span>{" "}
-                SERVICE
+                Gazette Publication for{" "}
+                <span className="text-[var(--gold)]">Name Changes</span> in India
               </h1>
 
               <p className="text-sm sm:text-lg text-zinc-300 max-w-xl leading-relaxed">

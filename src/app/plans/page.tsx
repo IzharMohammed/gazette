@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -12,18 +13,11 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ImportantNotice } from "@/components/important-notice";
 import { siteConfig, telUrl, whatsappUrl } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Gazette Publication Plans & Pricing | Transparent Fees in India",
-  description:
-    "Compare Gazette publication and newspaper advertising plans. Transparent pricing, zero hidden charges, and end-to-end legal documentation support.",
-  alternates: { canonical: "/plans" },
-  openGraph: {
-    title: "Gazette Publication Plans & Pricing | Transparent Legal Fees",
-    description:
-      "Affordable, transparent Gazette notification and newspaper publication packages. Choose Basic, Standard, or Premium plans.",
-    url: "/plans",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "/plans",
+  "Gazette Publication Fees and Service Plans",
+  "Compare Gazette360 plans, fees and included services for affidavit drafting, newspaper ads and Gazette publication assistance.",
+);
 
 const plans = [
   {
@@ -130,16 +124,16 @@ const pricingFaqs = [
 export default function PlansPage() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "Service",
     name: "Gazette Publication Assistance Plans",
     description: "Transparent Gazette notification and newspaper publication packages across India.",
-    offers: {
-      "@type": "AggregateOffer",
+    offers: plans.map((plan) => ({
+      "@type": "Offer",
+      name: plan.name,
+      description: plan.description,
       priceCurrency: "INR",
-      lowPrice: "3500",
-      highPrice: "7500",
-      offerCount: "3",
-    },
+      price: plan.price.replace(/[^0-9]/g, ""),
+    })),
   };
 
   return (

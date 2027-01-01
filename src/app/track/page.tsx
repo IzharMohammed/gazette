@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { TrackingForm } from "@/components/tracking-form";
 
 export const metadata: Metadata = {
-  title: "Track Application Status | Gazette Legal Services",
+  title: "Track Your Application | Gazette360",
   description: "Check the current status of your Gazette publication or documentation application online.",
   robots: { index: false, follow: false },
 };

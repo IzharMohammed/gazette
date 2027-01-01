@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,22 +29,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const managed = await getCmsEntry("service", slug).catch(() => null);
 
+  const path = `/services/${slug}`;
   if (managed) {
-    return {
-      title: managed.seo_title || managed.title,
-      description: managed.meta_description || managed.excerpt,
-      alternates: { canonical: `/services/${slug}` },
-    };
+    return pageMetadata(path, managed.seo_title || managed.title,
+      managed.meta_description || managed.excerpt || managed.body || managed.title);
   }
-
   const service = getService(slug);
-  return service
-    ? {
-        title: `${service.title} | ${siteConfig.name}`,
-        description: service.description,
-        alternates: { canonical: `/services/${service.slug}` },
-      }
-    : {};
+  return service ? pageMetadata(path, service.title, service.description) : {};
 }
 
 export default async function ServicePage({

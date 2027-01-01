@@ -3,79 +3,38 @@ import { defaultBlogPosts } from "@/data/blog-posts";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { listCmsEntries } from "@/lib/db";
+import { isTestPost } from "@/lib/seo";
 import { siteConfig } from "@/lib/utils";
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
-  // Core high-priority landing pages
-  const basePages = [
-    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/name-change", priority: 0.95, changeFrequency: "weekly" as const },
-    { path: "/newspaper-publication", priority: 0.95, changeFrequency: "weekly" as const },
-    { path: "/plans", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/services", priority: 0.85, changeFrequency: "monthly" as const },
-    { path: "/locations", priority: 0.85, changeFrequency: "weekly" as const },
-    { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/privacy", priority: 0.5, changeFrequency: "monthly" as const },
-    { path: "/terms", priority: 0.5, changeFrequency: "monthly" as const },
-    { path: "/legal-disclaimer", priority: 0.5, changeFrequency: "monthly" as const },
-    { path: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/appointments", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/track", priority: 0.6, changeFrequency: "monthly" as const },
-  ];
-
-  // Services
-  const servicePages = services.map(({ slug }) => ({
-    url: `${siteConfig.url}/services/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  }));
-
-  // State-wise Pan India locations
-  const locationPages = locations.map(({ slug }) => ({
-    url: `${siteConfig.url}/locations/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  }));
-
-  // Blog posts from CMS and default educational guides
-  let cmsPosts: Awaited<ReturnType<typeof listCmsEntries>> = [];
-  try {
-    cmsPosts = await listCmsEntries("blog", true);
-  } catch {
-    cmsPosts = [];
+  const pages = new Map<string, MetadataRoute.Sitemap[number]>();
+  function add(path: string, modified?: string) {
+    const url = new URL(path, siteConfig.url).href;
+    pages.set(url, modified ? { url, lastModified: new Date(modified) } : { url });
   }
 
-  const cmsBlogPages = cmsPosts
-    .filter((post) => post.slug)
-    .map((post) => ({
-      url: `${siteConfig.url}/blog/${post.slug}`,
-      lastModified: new Date(post.updated_at || post.created_at || now),
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    }));
+  for (const path of [
+    "/", "/name-change", "/newspaper-publication", "/plans", "/services",
+    "/locations", "/about", "/contact", "/privacy", "/terms", "/legal-disclaimer",
+    "/blog", "/appointments", "/apply",
+  ]) add(path);
 
-  const defaultBlogPages = defaultBlogPosts.map((post) => ({
-    url: `${siteConfig.url}/blog/${post.slug}`,
-    lastModified: new Date(post.created_at),
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
+  for (const service of services) add(`/services/${service.slug}`);
+  for (const location of locations) add(`/locations/${location.slug}`);
+  for (const post of defaultBlogPosts) add(`/blog/${post.slug}`, post.created_at);
 
-  return [
-    ...basePages.map((p) => ({
-      url: `${siteConfig.url}${p.path}`,
-      lastModified: now,
-      changeFrequency: p.changeFrequency,
-      priority: p.priority,
-    })),
-    ...servicePages,
-    ...locationPages,
-    ...defaultBlogPages,
-    ...cmsBlogPages,
-  ];
+  const routes = { blog: "blog", service: "services", page: "pages" } as const;
+  for (const type of ["blog", "service", "page"] as const) {
+    const entries = await listCmsEntries(type, true).catch(() => {
+      console.warn("Sitemap could not load published content", type);
+      return [];
+    });
+    for (const entry of entries) {
+      if (!entry.slug || (type === "blog" && isTestPost(entry))) continue;
+      add(`/${routes[type]}/${entry.slug}`, entry.updated_at || entry.created_at);
+    }
+  }
+  return [...pages.values()];
 }
