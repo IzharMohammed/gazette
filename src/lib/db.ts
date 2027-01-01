@@ -116,3 +116,11 @@ export async function deleteMediaByKey(objectKey:string){const sql=database();aw
 
 export async function getSettings():Promise<Record<string,JsonObject>>{const sql=database();const rows=await sql<Array<{key:string;value:JsonObject}>>`select key,value from site_settings`;return Object.fromEntries(rows.map(row=>[row.key,row.value]));}
 export async function setSetting(key:string,value:JsonObject){const sql=database();await sql`insert into site_settings(key,value) values(${key},${sql.json(value)}) on conflict(key) do update set value=excluded.value,updated_at=now()`;}
+
+export async function privateDocument(id: string) {
+  const sql = database();
+  const [file] = await sql<Pick<MediaItem, "object_key" | "original_name">[]>`
+    select object_key, original_name from media
+    where id = ${id}::uuid and visibility = 'private' and lead_id is not null`;
+  return file;
+}

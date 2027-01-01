@@ -193,17 +193,20 @@ export function LeadForm({
                 "Your enquiry was saved, but direct document upload is temporarily unavailable. You can share your documents via WhatsApp below."
             );
           } else {
-            const stored = await fetch(upload.uploadUrl, {
-              method: "PUT",
-              headers: { "content-type": documentFile.type },
-              body: documentFile,
-            });
+            const body = new FormData();
+            for (const [name, value] of Object.entries(upload.fields ?? {})) {
+              body.set(name, String(value));
+            }
+            body.set("file", documentFile);
+            const stored = await fetch(upload.uploadUrl, upload.fields
+              ? { method: "POST", body }
+              : { method: "PUT", headers: { "content-type": documentFile.type }, body: documentFile });
             if (!stored.ok) {
               setUploadWarning(
                 "Your enquiry was saved, but the file transfer could not complete. Please send your document via WhatsApp below."
               );
             } else {
-              await fetch("/api/uploads/complete", {
+              const completed = await fetch("/api/uploads/complete", {
                 method: "POST",
                 headers: { "content-type": "application/json" },
                 body: JSON.stringify({
@@ -214,6 +217,7 @@ export function LeadForm({
                   size: documentFile.size,
                 }),
               });
+              if (!completed.ok) throw new Error("Attachment registration failed");
             }
           }
         } catch {
